@@ -1,6 +1,7 @@
 package com.drummachine;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -107,6 +108,7 @@ public class DrumMachineApp {
           // Create the main window
           JFrame frame = new JFrame("Drum Machine App");
           frame.setSize(600, 400);
+          frame.setMinimumSize(new Dimension(480, 380));
           frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
           frame.setLayout(new BorderLayout(10, 10));
 
@@ -182,10 +184,17 @@ public class DrumMachineApp {
               });
 
           bottomPanel.add(resetButton);
-          bottomPanel.add(
+          // Display keyboard instructions across two lines
+          JLabel keyboardInstructions =
               new JLabel(
-                  "Keyboard: A Kick | S Snare | D Hi-Hat | Q Tom | W Cymbal | E Clap",
-                  SwingConstants.CENTER));
+                  "<html><center>"
+                      + "A: Kick | S: Snare | D: Hi-Hat"
+                      + "<br>"
+                      + "Q: Tom | W: Cymbal | E: Clap"
+                      + "</center></html>",
+                  SwingConstants.CENTER);
+
+          bottomPanel.add(keyboardInstructions);
           frame.add(bottomPanel, BorderLayout.SOUTH);
 
           // Show the window
