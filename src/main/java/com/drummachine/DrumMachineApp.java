@@ -13,6 +13,7 @@ import java.util.logging.SimpleFormatter;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineEvent;
 import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
@@ -21,6 +22,7 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JSlider;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
@@ -29,7 +31,7 @@ import javax.swing.SwingUtilities;
 public class DrumMachineApp {
   private static final Logger LOGGER = Logger.getLogger(DrumMachineApp.class.getName());
 
-  private static void playSound(String fileName) {
+  private static void playSound(String fileName, int volumePercent) {
     try {
       var soundUrl = DrumMachineApp.class.getResource("/sounds/" + fileName);
 
@@ -42,6 +44,27 @@ public class DrumMachineApp {
 
         Clip clip = AudioSystem.getClip();
         clip.open(audioStream);
+
+        // Apply the selected volume before playing the sound
+        float volume = Math.max(0, Math.min(100, volumePercent)) / 100.0f;
+
+        if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+          FloatControl gainControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+
+          float decibels =
+              volume == 0 ? gainControl.getMinimum() : (float) (20.0 * Math.log10(volume));
+
+          gainControl.setValue(
+              Math.max(gainControl.getMinimum(), Math.min(gainControl.getMaximum(), decibels)));
+        } else if (clip.isControlSupported(FloatControl.Type.VOLUME)) {
+          FloatControl volumeControl = (FloatControl) clip.getControl(FloatControl.Type.VOLUME);
+
+          volumeControl.setValue(
+              volumeControl.getMinimum()
+                  + volume * (volumeControl.getMaximum() - volumeControl.getMinimum()));
+        } else {
+          LOGGER.warning("Audio volume control is not supported on this system");
+        }
 
         clip.addLineListener(
             event -> {
@@ -99,7 +122,9 @@ public class DrumMachineApp {
           // Names of the drum pads
           String[] padNames = {"Hi-Hat", "Tom", "Cymbal", "Snare", "Kick", "Clap"};
           JLabel lastSoundLabel = new JLabel("Last Sound: None", SwingConstants.CENTER);
-
+          // Volume slider from 0% to 100%
+          JSlider volumeSlider = new JSlider(0, 100, 75);
+          volumeSlider.setBorder(BorderFactory.createTitledBorder("Volume"));
           // Create a button for each drum pad
           for (String padName : padNames) {
             JButton padButton = new JButton(padName);
@@ -110,7 +135,7 @@ public class DrumMachineApp {
 
                   LOGGER.fine("Drum pad played: " + padName);
 
-                  playSound(soundFile);
+                  playSound(soundFile, volumeSlider.getValue());
                   lastSoundLabel.setText("Last Sound: " + padName);
                 });
 
@@ -143,8 +168,9 @@ public class DrumMachineApp {
           frame.add(drumPanel, BorderLayout.CENTER);
 
           // Display and controls area
-          JPanel bottomPanel = new JPanel(new GridLayout(2, 1));
+          JPanel bottomPanel = new JPanel(new GridLayout(3, 1));
           bottomPanel.add(lastSoundLabel);
+          bottomPanel.add(volumeSlider);
           bottomPanel.add(
               new JLabel(
                   "Keyboard: A Kick | S Snare | D Hi-Hat | Q Tom | W Cymbal | E Clap",
