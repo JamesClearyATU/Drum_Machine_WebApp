@@ -3,6 +3,7 @@ package com.drummachine;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.FileHandler;
@@ -13,11 +14,14 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineEvent;
+import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
@@ -93,7 +97,7 @@ public class DrumMachineApp {
           drumPanel.setBorder(BorderFactory.createTitledBorder("Drum Pads"));
 
           // Names of the drum pads
-          String[] padNames = {"Kick", "Snare", "Hi-Hat", "Clap", "Tom", "Cymbal"};
+          String[] padNames = {"Hi-Hat", "Tom", "Cymbal", "Snare", "Kick", "Clap"};
           JLabel lastSoundLabel = new JLabel("Last Sound: None", SwingConstants.CENTER);
 
           // Create a button for each drum pad
@@ -112,13 +116,39 @@ public class DrumMachineApp {
 
             drumPanel.add(padButton);
           }
+          // Keyboard shortcuts for the six drum pads
+          String[] keys = {"D", "Q", "W", "S", "A", "E"};
 
+          for (int i = 0; i < keys.length; i++) {
+            String key = keys[i];
+            JButton button = (JButton) drumPanel.getComponent(i);
+            button.setText(button.getText() + " [" + key + "]");
+            String actionName = "play-" + key;
+
+            drumPanel
+                .getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+                .put(KeyStroke.getKeyStroke("pressed " + key), actionName);
+
+            drumPanel
+                .getActionMap()
+                .put(
+                    actionName,
+                    new AbstractAction() {
+                      @Override
+                      public void actionPerformed(ActionEvent e) {
+                        button.doClick();
+                      }
+                    });
+          }
           frame.add(drumPanel, BorderLayout.CENTER);
 
           // Display and controls area
           JPanel bottomPanel = new JPanel(new GridLayout(2, 1));
           bottomPanel.add(lastSoundLabel);
-          bottomPanel.add(new JLabel("Controls coming soon", SwingConstants.CENTER));
+          bottomPanel.add(
+              new JLabel(
+                  "Keyboard: A Kick | S Snare | D Hi-Hat | Q Tom | W Cymbal | E Clap",
+                  SwingConstants.CENTER));
           frame.add(bottomPanel, BorderLayout.SOUTH);
 
           // Show the window
