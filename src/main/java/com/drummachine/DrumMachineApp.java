@@ -168,9 +168,20 @@ public class DrumMachineApp {
           frame.add(drumPanel, BorderLayout.CENTER);
 
           // Display and controls area
-          JPanel bottomPanel = new JPanel(new GridLayout(3, 1));
+          JPanel bottomPanel = new JPanel(new GridLayout(4, 1));
           bottomPanel.add(lastSoundLabel);
           bottomPanel.add(volumeSlider);
+          // Reset the drum machine to its default settings
+          JButton resetButton = new JButton("Reset");
+
+          resetButton.addActionListener(
+              e -> {
+                lastSoundLabel.setText("Last Sound: None");
+                volumeSlider.setValue(75);
+                LOGGER.info("Drum Machine reset to default settings");
+              });
+
+          bottomPanel.add(resetButton);
           bottomPanel.add(
               new JLabel(
                   "Keyboard: A Kick | S Snare | D Hi-Hat | Q Tom | W Cymbal | E Clap",
