@@ -1,75 +1,64 @@
 # Drum Machine App
 
-A simple Java Drum Machine App developed for my DevOps CA at Atlantic Technological University (ATU).
+This is a Drum Machine app I made using Java Swing for my fourth-year DevOps CA at ATU.
 
-The project focuses on using good DevOps practices, including GitHub Projects, branching, pull requests, automated testing and build tools.
+The idea was to make a simple app that works, while also using the different DevOps tools we learned about in class.
 
-## Technologies
+## What I Made
 
-- Java 26 / Java Swing
-- JUnit 5
-- Apache Maven
-- Visual Studio Code
-- Git, GitHub and GitHub Projects
+I made a Drum Machine with six sounds: Kick, Snare, Hi-Hat, Clap, Tom and Cymbal.
 
-## Current Features
+You can click the pads or use the keyboard to play the sounds. I also added a volume slider, a Reset button and a label that shows the last sound played.
 
-- Six clickable drum pads (Kick, Snare, Hi-Hat, Clap, Tom, Cymbal)
-- Console feedback when pads are clicked
-- DrumPad class with four JUnit unit tests
-- Maven build and testing support
+I am a drummer myself, so I changed the layout of the pads to make it a bit more like a real drum kit. I also made the window resizable so everything would still fit properly.
 
-Audio playback and additional controls are still in development.
+## DevOps Tools I Used
 
-## Running the App
+### GitHub Issues and Projects
 
-1. Clone the repository.
-2. Open the project in VS Code with Java extensions installed.
-3. Run `DrumMachineApp.java`.
+I used GitHub Issues to make a list of the different things I needed to do. I added them to my GitHub Project so I could keep track of what was done and what I still had left.
 
-## Maven Commands
+This helped me organise the work instead of trying to do everything at once.
 
-| Command | Purpose |
-|---|---|
-| `mvn test` | Run all tests |
-| `mvn test -Dtest=DrumPadTest` | Run one test class |
-| `mvn test -Dtest=DrumPadTest#testPadName` | Run one specific test |
-| `mvn package` | Build and package the app |
+### Branches and Pull Requests
 
-All four JUnit tests have passed using Maven.
+When I was adding something new, I made a separate branch for it. Once I had it working, I pushed it to GitHub and made a pull request.
 
-Requires Java JDK 21+ and Apache Maven. Maven must be available on PATH, or commands can be run using its full executable path.
+I checked the tests before merging it into the main branch. I did this so I would not accidentally break the working version of the app.
 
-## Branching Strategy
+### Maven and JUnit
 
-I use a feature branch workflow. The `main` branch contains merged changes, while new work is completed on separate branches.
+I used Maven to build the app and run my tests. I wrote six JUnit tests to check the drum pads and sound files.
 
-Examples:
-- `feature/2-drum-pads`
-- `test/10-drum-pad-unit-tests`
-- `build/17-maven-setup`
-- `docs/10-readme-cleanup`
+Whenever I added something new, I ran the tests again to make sure the app was still working.
 
-**Workflow:** Issue → Branch → Commit → Pull Request → Review → Merge
+### GitHub Actions
 
-Each update goes through a pull request before being merged into `main`.
+I set up GitHub Actions to run my Maven tests and builds automatically.
 
-## Commit Conventions
+This was handy because GitHub would check my code when I opened a pull request. If something failed, I could fix it before merging.
 
-- `feat:` New feature
-- `fix:` Bug fix
-- `test:` Unit tests
-- `build:` Build configuration
-- `docs:` Documentation
+### Logging and Code Checks
 
-## Project Management
+I added logging so I could see when a drum sound was played and if something went wrong.
 
-GitHub Projects is used to manage the backlog, sprints, milestones and issues. Issues include acceptance criteria, DoR and DoD.
+I also used Checkstyle, Google Java Format and Super-Linter to check my code.
 
-## Contact
+I had a few problems with Super-Linter because some of my Java code was not formatted correctly. I had to fix the formatting and push the changes again to get the checks passing.
 
-**Availability:** 4–10 pm (Ireland time)
+### Security
 
-For questions or bugs, please open a GitHub issue.
+I turned on secret scanning and Dependabot in GitHub. I also added a SECURITY.md file and an SBOM.
 
-**Repository:** https://github.com/JamesClearyATU/Drum_Machine_WebApp
+I did this because security was another part of the CA, and it showed me some of the ways GitHub can help spot security problems.
+
+## Running and Testing
+
+I used Java and Maven for this project. To run the app, open DrumMachineApp.java in VS Code and run the main method.
+
+I used mvn clean test to run my six JUnit tests and mvn clean package to build the project.
+
+## Links
+
+- [GitHub Repository](https://github.com/JamesClearyATU/Drum_Machine_WebApp)
+- [GitHub Project](https://github.com/users/JamesClearyATU/projects/2)
